@@ -44,6 +44,9 @@ TagManager:
   - name: Background
     uniqueID: 182105203
     locked: 0
+  - name: Game
+    uniqueID: 596992353
+    locked: 0
   - name: Ground
     uniqueID: 2691465195
     locked: 0

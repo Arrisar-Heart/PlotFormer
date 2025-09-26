@@ -133,6 +133,8 @@ GameObject:
   - component: {fileID: 6985080}
   - component: {fileID: 6985082}
   - component: {fileID: 6985081}
+  - component: {fileID: 6985084}
+  - component: {fileID: 6985083}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -247,7 +249,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0
-  m_GravityScale: 2
+  m_GravityScale: 1.8
   m_Material: {fileID: 6200000, guid: a39094936a45437ac8576f9cbd432a34, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -271,12 +273,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da5519793997e430a97066b54ac4eea8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 3
-  jumpForce: 10
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 72
-  groundCheckDistance: 0.1
 --- !u!61 &6985082
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -323,6 +319,39 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.45, y: 1.15}
   m_EdgeRadius: 0
+--- !u!114 &6985083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6985075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38f2547a2957492fa9b3a4089c3c59b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 3.5
+  jumpForce: 9.5
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 72
+  groundCheckDistance: 0.1
+  dashSpeed: 12
+  dashDuration: 0.15
+  dashCooldown: 0.8
+--- !u!114 &6985084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6985075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5cb13b09c784877867a218a540dec43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

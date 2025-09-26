@@ -11,7 +11,7 @@ TagManager:
   - Ground
   - Water
   - UI
-  - 
+  - TileCollision
   - 
   - 
   - 
@@ -46,6 +46,9 @@ TagManager:
     locked: 0
   - name: Ground
     uniqueID: 2691465195
+    locked: 0
+  - name: Foreground
+    uniqueID: 3350553901
     locked: 0
   m_RenderingLayers:
   - Default

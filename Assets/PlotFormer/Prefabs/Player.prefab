@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 8009151518543036016}
   - component: {fileID: 1296689131245078462}
   - component: {fileID: 6180951751590410280}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -224,7 +224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38f2547a2957492fa9b3a4089c3c59b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isFacingRight: 1
+  isFlippable: 1
   moveSpeed: 3.5
   jumpForce: 9.5
   groundLayer:

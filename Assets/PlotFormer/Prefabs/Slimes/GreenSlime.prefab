@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2312175342990431047}
   - component: {fileID: 8366495916961422732}
   - component: {fileID: 8050499083309112464}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GreenSlime
   m_TagString: Enemy
   m_Icon: {fileID: 0}

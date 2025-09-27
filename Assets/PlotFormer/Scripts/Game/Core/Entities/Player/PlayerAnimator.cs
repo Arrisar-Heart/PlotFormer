@@ -13,13 +13,13 @@ namespace PlotFormer.Game.Core.Entities.Player
         public const string DASH_ANIM = "Dash";
         public const string ATTACK_ANIM = "Attack";
 
-        private string _currentAnimation;
-
         private bool _isJumping;
         private bool _isFalling;
 
         private bool _isDashing;
         private bool _isAttacking;
+
+        private string _currentAnimation;
 
         private Animator _animator;
 

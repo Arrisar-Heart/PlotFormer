@@ -30,8 +30,6 @@ namespace PlotFormer.Game.Sound
                     : sounds.FirstOrDefault(x => x.clip.name == clipName);
 
                 if (result.clip) return true;
-
-                Debug.LogError("AudioClip is missing in a SoundWrapper.");
             }
 
             result = default;

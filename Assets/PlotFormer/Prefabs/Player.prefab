@@ -199,6 +199,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da5519793997e430a97066b54ac4eea8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthController:
+    maxHealth: 3
   movementController:
     isFlippable: 1
     moveSpeed: 3.5
@@ -210,6 +212,7 @@ MonoBehaviour:
     dashSpeed: 12
     dashDuration: 0.18
     dashCooldown: 1
+    stepCooldown: 0.5
   attackController:
     damage: 1
     attackCooldown: 0.5

@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
+using PlotFormer.Game.Sound;
 using Cysharp.Threading.Tasks;
+using PlotFormer.Game.ServiceLocator;
 
 namespace PlotFormer.Game.Core.Mechanics.Movement
 {
@@ -32,6 +34,11 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             OwnerRigidbody.linearVelocityX = CalculateVelocity(location.x, Mathf.Abs(direction));
 
             Jump();
+
+            if (ServiceRegistry.Current.TryGet<SoundManager>(out var soundManager))
+            {
+                soundManager.PlaySFxSound(SoundType.SlimeJump, Owner.transform.position);
+            }
 
             CanJump = false;
             CanResetJump = false;

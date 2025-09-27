@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
+using PlotFormer.Game.Sound;
 using Cysharp.Threading.Tasks;
+using PlotFormer.Game.ServiceLocator;
 using PlotFormer.Game.Core.Entities.Player;
 
 namespace PlotFormer.Game.Core.Mechanics.Movement
@@ -15,8 +17,12 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
         [SerializeField] protected float dashCooldown = 1f;
 
+        [SerializeField] protected float stepCooldown = 0.5f;
+
         protected bool IsDashing;
         protected bool CanDash = true;
+
+        protected float LastStepTime;
 
         protected PlayerAnimator OwnerAnimator;
 
@@ -25,6 +31,8 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             base.Init(owner, collider, rigidbody);
 
             OwnerAnimator = animator;
+
+            LastStepTime = Time.time;
         }
 
         public override void Move(Vector2 direction)
@@ -34,6 +42,15 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             base.Move(direction);
 
             OwnerAnimator?.UpdateState(IsGrounded(), OwnerRigidbody.linearVelocity, direction);
+
+            if (Mathf.Abs(direction.x) > 0.5 && IsGrounded() && Time.time >= LastStepTime + stepCooldown)
+            {
+                if (ServiceRegistry.Current.TryGet<SoundManager>(out var soundManager))
+                {
+                    soundManager.PlaySFxSound(SoundType.PlayerMove);
+                }
+                LastStepTime = Time.time;
+            }
         }
 
         public override void Jump()
@@ -45,6 +62,11 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             OwnerRigidbody.linearVelocityY = jumpForce;
 
             OwnerAnimator?.Jump();
+
+            if (ServiceRegistry.Current.TryGet<SoundManager>(out var soundManager))
+            {
+                soundManager.PlaySFxSound(SoundType.PlayerJump);
+            }
         }
 
         public virtual void Dash()
@@ -54,6 +76,11 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             StartDash().Forget();
 
             OwnerAnimator?.Dash();
+
+            if (ServiceRegistry.Current.TryGet<SoundManager>(out var soundManager))
+            {
+                soundManager.PlaySFxSound(SoundType.PlayerDash);
+            }
         }
 
         protected virtual async UniTaskVoid StartDash()

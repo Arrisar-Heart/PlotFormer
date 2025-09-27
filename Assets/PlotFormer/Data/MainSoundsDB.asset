@@ -16,4 +16,14 @@ MonoBehaviour:
   - type: 1000
     clips:
     - clip: {fileID: 8300000, guid: 46b56d9a723870e73ad454304f7fc56c, type: 3}
-      volume: 0.5
+      volume: 0.15
+  - type: 2000
+    clips:
+    - clip: {fileID: 8300000, guid: 7ae5a3bcf08a5e3ebb04c0a058c86d1c, type: 3}
+      volume: 0.08
+    - clip: {fileID: 8300000, guid: e7d3008d1a35b661f84ce0e7f2dd9cb0, type: 3}
+      volume: 0.08
+  - type: 2040
+    clips:
+    - clip: {fileID: 8300000, guid: 089b5be644328771abec656b7291430e, type: 3}
+      volume: 0.4

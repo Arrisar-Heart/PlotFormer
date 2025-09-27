@@ -7,19 +7,19 @@ namespace PlotFormer.Game.Sound
 
         /* Music */
 
-        MainMusic           = 1000,
+        MainMusic    = 1000,
 
         /* SFx */
 
-        SlimeLand           = 2000,
-        KnightMove          = 2010,
-        KnightJump          = 2020,
-        KnightDash          = 2030,
-        KnightAttack        = 2040,
+        PlayerMove   = 2000,
+        PlayerJump   = 2010,
+        PlayerDash   = 2020,
+        PlayerAttack = 2030,
+        SlimeJump    = 2040,
 
         /* UI */
-        
-        Respawn             = 3000,
+
+        Respawn      = 3000,
     }
     // @formatter:on
 }

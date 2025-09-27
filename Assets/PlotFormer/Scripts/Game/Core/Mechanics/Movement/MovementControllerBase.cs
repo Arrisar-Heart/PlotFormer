@@ -1,25 +1,28 @@
+using System;
 using UnityEngine;
 
 namespace PlotFormer.Game.Core.Mechanics.Movement
 {
-    [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
-    public class MovementControllerBase : MonoBehaviour
+    [Serializable]
+    public class MovementControllerBase
     {
         [Space]
         [SerializeField] protected bool isFlippable = true;
 
         [SerializeField] protected float moveSpeed = 3f;
 
-        protected Rigidbody2D Rigidbody;
-        protected Collider2D Collider;
+        protected GameObject Owner;
+        protected Collider2D OwnerCollider;
+        protected Rigidbody2D OwnerRigidbody;
 
-        public float XDirection => Mathf.Sign(transform.localScale.x);
-
-        protected virtual void Awake()
+        public virtual void Init(GameObject owner, Collider2D collider, Rigidbody2D rigidbody)
         {
-            Rigidbody = GetComponent<Rigidbody2D>();
-            Collider = GetComponent<Collider2D>();
+            Owner = owner;
+            OwnerCollider = collider;
+            OwnerRigidbody = rigidbody;
         }
+
+        public float XDirection => Mathf.Sign(Owner.transform.localScale.x);
 
         protected virtual void TryToFlip(float newXDirection)
         {
@@ -33,21 +36,21 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
         protected virtual void Flip()
         {
-            var scale = transform.localScale;
+            var scale = Owner.transform.localScale;
             scale.x *= -1;
-            transform.localScale = scale;
+            Owner.transform.localScale = scale;
         }
 
         public virtual void Move(Vector2 direction)
         {
-            Rigidbody.linearVelocityX = direction.x * moveSpeed;
+            OwnerRigidbody.linearVelocityX = direction.x * moveSpeed;
 
             TryToFlip(direction.x);
         }
 
         public virtual void MoveTo(Vector2 location)
         {
-            Move((location - (Vector2)transform.position).normalized);
+            Move((location - (Vector2)Owner.transform.position).normalized);
         }
     }
 }

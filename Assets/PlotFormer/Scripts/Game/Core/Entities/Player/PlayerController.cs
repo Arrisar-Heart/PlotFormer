@@ -8,25 +8,33 @@ using PlotFormer.Game.Core.Mechanics.Movement;
 
 namespace PlotFormer.Game.Core.Entities.Player
 {
-    [RequireComponent(typeof(PlayerMovementController), typeof(PlayerAttackController))]
+    [RequireComponent(typeof(Collider2D), typeof(Rigidbody2D), typeof(PlayerAnimator))]
     public class PlayerController : MonoBehaviour, IDamageable, IService
     {
+        [SerializeField] private PlayerMovementController movementController = new();
+        [SerializeField] private PlayerAttackController attackController = new();
+
         private MainInput _mainInput;
 
-        private PlayerMovementController _movementController;
-        private PlayerAttackController _attackController;
+        private Collider2D _collider;
+        private Rigidbody2D _rigidbody2D;
+        private PlayerAnimator _animator;
 
         private void Awake()
         {
             _mainInput = InputRegistry.Get<MainInput>();
 
-            _movementController = GetComponent<PlayerMovementController>();
-            _attackController = GetComponent<PlayerAttackController>();
+            _collider = GetComponent<Collider2D>();
+            _rigidbody2D = GetComponent<Rigidbody2D>();
+            _animator = GetComponent<PlayerAnimator>();
+
+            movementController.Init(gameObject, _collider, _rigidbody2D, _animator);
+            attackController.Init(_animator);
         }
 
         private void Update()
         {
-            _movementController.Move(_mainInput.Player.Move.ReadValue<Vector2>());
+            movementController.Move(_mainInput.Player.Move.ReadValue<Vector2>());
         }
 
         private void OnEnable()
@@ -49,27 +57,27 @@ namespace PlotFormer.Game.Core.Entities.Player
 
         private void OnJump(InputAction.CallbackContext context)
         {
-            _movementController.Jump();
+            movementController.Jump();
         }
 
         private void OnJumpCanceled(InputAction.CallbackContext context)
         {
-            _movementController.JumpCancel();
+            movementController.JumpCancel();
         }
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            _movementController.Dash();
+            movementController.Dash();
         }
 
         private void OnAttack(InputAction.CallbackContext context)
         {
-            _attackController.Attack();
+            attackController.Attack();
         }
 
         public void DoDamage(float value)
         {
-            Debug.Log($"Ouch {value}");
+            print($"Ouch {value}");
         }
     }
 }

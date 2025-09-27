@@ -14,8 +14,6 @@ GameObject:
   - component: {fileID: 3943137116663493295}
   - component: {fileID: 2312175342990431047}
   - component: {fileID: 8366495916961422732}
-  - component: {fileID: 8050499083309112464}
-  - component: {fileID: 3956531478002516666}
   m_Layer: 8
   m_Name: GreenSlime
   m_TagString: Enemy
@@ -191,38 +189,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   detectDistance: 8.5
---- !u!114 &8050499083309112464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2764467144914903423}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e4e63cba0594ad693dbd5d1f475a209, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 2
-  isFlippable: 1
-  jumpForce: 5.5
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 72
-  groundCheckDistance: 0.1
-  jumpCooldown: 0.8
---- !u!114 &3956531478002516666
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2764467144914903423}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3941bd02cd054479bfdd96b730040933, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damage: 1
-  attackCooldown: 1
-  attackDistance: 0.5
+  movementController:
+    isFlippable: 1
+    moveSpeed: 2
+    jumpForce: 5.5
+    groundLayer:
+      serializedVersion: 2
+      m_Bits: 72
+    groundCheckDistance: 0.1
+    jumpCooldown: 1
+  attackController:
+    damage: 1
+    attackCooldown: 1
+    attackDistance: 0.5

@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 using PlotFormer.Game.Interfaces;
 
 namespace PlotFormer.Game.Core.Mechanics.Attack
 {
-    public class AttackControllerBase : MonoBehaviour
+    [Serializable]
+    public class AttackControllerBase
     {
         [Space]
         [SerializeField] protected float damage = 1f;

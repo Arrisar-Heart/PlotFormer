@@ -1,21 +1,23 @@
+using System;
 using PlotFormer.Game.Core.Entities.Player;
 
 namespace PlotFormer.Game.Core.Mechanics.Attack
 {
+    [Serializable]
     public class PlayerAttackController : AttackControllerBase
     {
-        protected PlayerAnimator PlayerAnimator;
+        protected PlayerAnimator OwnerAnimator;
 
-        protected virtual void Awake()
+        public virtual void Init(PlayerAnimator animator)
         {
-            PlayerAnimator = GetComponent<PlayerAnimator>();
+            OwnerAnimator = animator;
         }
 
         public override void Attack()
         {
             if (!CanAttack) return;
 
-            PlayerAnimator.Attack();
+            OwnerAnimator.Attack();
 
             OnAttack();
         }

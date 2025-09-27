@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 using Cysharp.Threading.Tasks;
 using PlotFormer.Game.Core.Entities.Player;
 
 namespace PlotFormer.Game.Core.Mechanics.Movement
 {
+    [Serializable]
     public class PlayerMovementController : GroundMovementController
     {
         [Space]
@@ -16,13 +18,13 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
         protected bool IsDashing;
         protected bool CanDash = true;
 
-        protected PlayerAnimator PlayerAnimator;
+        protected PlayerAnimator OwnerAnimator;
 
-        protected override void Awake()
+        public virtual void Init(GameObject owner, Collider2D collider, Rigidbody2D rigidbody, PlayerAnimator animator)
         {
-            base.Awake();
+            base.Init(owner, collider, rigidbody);
 
-            PlayerAnimator = GetComponent<PlayerAnimator>();
+            OwnerAnimator = animator;
         }
 
         public override void Move(Vector2 direction)
@@ -31,7 +33,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
             base.Move(direction);
 
-            PlayerAnimator?.UpdateState(IsGrounded(), Rigidbody.linearVelocity, direction);
+            OwnerAnimator?.UpdateState(IsGrounded(), OwnerRigidbody.linearVelocity, direction);
         }
 
         public override void Jump()
@@ -40,9 +42,9 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
             IsDashing = false;
 
-            Rigidbody.linearVelocityY = jumpForce;
+            OwnerRigidbody.linearVelocityY = jumpForce;
 
-            PlayerAnimator?.Jump();
+            OwnerAnimator?.Jump();
         }
 
         public virtual void Dash()
@@ -51,7 +53,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
             StartDash().Forget();
 
-            PlayerAnimator?.Dash();
+            OwnerAnimator?.Dash();
         }
 
         protected virtual async UniTaskVoid StartDash()
@@ -59,18 +61,18 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             CanDash = false;
             IsDashing = true;
 
-            var gravityScale = Rigidbody.gravityScale;
+            var gravityScale = OwnerRigidbody.gravityScale;
 
-            Rigidbody.gravityScale = 0;
-            Rigidbody.linearVelocity = new Vector2(XDirection * dashSpeed, 0);
+            OwnerRigidbody.gravityScale = 0;
+            OwnerRigidbody.linearVelocity = new Vector2(XDirection * dashSpeed, 0);
 
-            var ctx = this.GetCancellationTokenOnDestroy();
+            var ctx = Owner.GetCancellationTokenOnDestroy();
 
             await UniTask.WaitForSeconds(dashDuration, cancellationToken: ctx);
 
             IsDashing = false;
 
-            Rigidbody.gravityScale = gravityScale;
+            OwnerRigidbody.gravityScale = gravityScale;
 
             await UniTask.WaitForSeconds(dashCooldown, cancellationToken: ctx);
 

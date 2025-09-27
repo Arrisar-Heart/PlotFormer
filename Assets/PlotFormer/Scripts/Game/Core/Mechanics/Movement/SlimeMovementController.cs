@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 using Cysharp.Threading.Tasks;
 
 namespace PlotFormer.Game.Core.Mechanics.Movement
 {
+    [Serializable]
     public class SlimeMovementController : GroundMovementController
     {
         [Space]
@@ -23,11 +25,11 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
                 return;
             }
 
-            var direction = location.x - transform.position.x;
+            var direction = location.x - Owner.transform.position.x;
 
             TryToFlip(direction);
 
-            Rigidbody.linearVelocityX = CalculateVelocity(location.x, Mathf.Abs(direction));
+            OwnerRigidbody.linearVelocityX = CalculateVelocity(location.x, Mathf.Abs(direction));
 
             Jump();
 
@@ -41,7 +43,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
         {
             IsJumpResetting = true;
 
-            var ctx = this.GetCancellationTokenOnDestroy();
+            var ctx = Owner.GetCancellationTokenOnDestroy();
 
             if (!CanResetJump)
             {
@@ -61,7 +63,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
         protected virtual float CalculateVelocity(float locationX, float distanceX)
         {
-            var direction = Mathf.Sign(locationX - transform.position.x);
+            var direction = Mathf.Sign(locationX - Owner.transform.position.x);
 
             var speedFactor = Mathf.Clamp(distanceX / 5f, 0.3f, 1f);
 

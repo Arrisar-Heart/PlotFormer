@@ -15,8 +15,6 @@ GameObject:
   - component: {fileID: 146254584753431487}
   - component: {fileID: 8009151518543036016}
   - component: {fileID: 1296689131245078462}
-  - component: {fileID: 6180951751590410280}
-  - component: {fileID: 3926965765472207606}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -201,6 +199,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da5519793997e430a97066b54ac4eea8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  movementController:
+    isFlippable: 1
+    moveSpeed: 3
+    jumpForce: 9.5
+    groundLayer:
+      serializedVersion: 2
+      m_Bits: 72
+    groundCheckDistance: 0.1
+    dashSpeed: 8
+    dashDuration: 0.2
+    dashCooldown: 1
+  attackController:
+    damage: 1
+    attackCooldown: 1
 --- !u!114 &1296689131245078462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,39 +225,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5cb13b09c784877867a218a540dec43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6180951751590410280
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2792145818851997447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38f2547a2957492fa9b3a4089c3c59b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 3.5
-  isFlippable: 1
-  jumpForce: 9.5
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 72
-  groundCheckDistance: 0.1
-  dashSpeed: 12
-  dashDuration: 0.15
-  dashCooldown: 0.8
---- !u!114 &3926965765472207606
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2792145818851997447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad696569066943a1b9630ef64fe4b7ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damage: 1
-  attackCooldown: 1

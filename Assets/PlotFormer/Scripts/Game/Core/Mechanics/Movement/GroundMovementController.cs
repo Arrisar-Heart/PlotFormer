@@ -1,7 +1,9 @@
+using System;
 using UnityEngine;
 
 namespace PlotFormer.Game.Core.Mechanics.Movement
 {
+    [Serializable]
     public class GroundMovementController : MovementControllerBase
     {
         [Space]
@@ -15,25 +17,25 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
         {
             if (!IsGrounded()) return;
 
-            Rigidbody.linearVelocityY = jumpForce;
+            OwnerRigidbody.linearVelocityY = jumpForce;
         }
 
         public virtual void JumpCancel()
         {
-            if (IsGrounded() || Rigidbody.linearVelocityY < 0) return;
+            if (IsGrounded() || OwnerRigidbody.linearVelocityY < 0) return;
 
-            Rigidbody.linearVelocityY /= 1.5f;
+            OwnerRigidbody.linearVelocityY /= 1.5f;
         }
 
         public virtual bool IsGrounded()
         {
             var boxSize = new Vector2(
-                Collider.bounds.size.x * 0.9f,
+                OwnerCollider.bounds.size.x * 0.9f,
                 groundCheckDistance);
 
             var boxCenter = new Vector2(
-                Collider.bounds.center.x,
-                Collider.bounds.min.y - groundCheckDistance * 0.5f);
+                OwnerCollider.bounds.center.x,
+                OwnerCollider.bounds.min.y - groundCheckDistance * 0.5f);
 
             return Physics2D.OverlapBox(boxCenter, boxSize, 0f, groundLayer);
         }

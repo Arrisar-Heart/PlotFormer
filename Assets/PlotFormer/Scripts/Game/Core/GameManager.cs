@@ -1,9 +1,10 @@
 using UnityEngine;
+using PlotFormer.Game.Sound;
 using PlotFormer.Game.Interfaces;
 using PlotFormer.Game.ServiceLocator;
 using PlotFormer.Game.Core.Entities.Player;
 
-namespace PlotFormer.Game.Core.Managers
+namespace PlotFormer.Game.Core
 {
     public class GameManager : MonoBehaviour, IService
     {
@@ -18,6 +19,11 @@ namespace PlotFormer.Game.Core.Managers
                 player = Instantiate(playerPrefab, spawnTransform.position, spawnTransform.rotation);
 
                 ServiceRegistry.Current.Register(player);
+            }
+
+            if (ServiceRegistry.Current.TryGet<SoundManager>(out var soundManager))
+            {
+                soundManager.PlayMusic(SoundType.MainMusic);
             }
         }
     }

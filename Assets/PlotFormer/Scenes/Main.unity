@@ -3134,6 +3134,7 @@ GameObject:
   - component: {fileID: 1117785298}
   - component: {fileID: 1117785299}
   - component: {fileID: 1117785300}
+  - component: {fileID: 1117785301}
   m_Layer: 0
   m_Name: ServiceLoader
   m_TagString: Untagged
@@ -3169,6 +3170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameManager: {fileID: 1117785300}
+  soundManager: {fileID: 1117785301}
 --- !u!114 &1117785300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3183,6 +3185,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerPrefab: {fileID: 8009151518543036016, guid: 586bce747a682ba4a9d91a202d24793d, type: 3}
   playerSpawn: {fileID: 783347833}
+--- !u!114 &1117785301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117785297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50c3913b536a4fc1a592d2a1d1e9f7de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundsDataBase: {fileID: 11400000, guid: 6bbc190f4aee097c5902480fb8fe078c, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

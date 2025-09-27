@@ -5,23 +5,23 @@ using PlotFormer.Game.Core.Entities.Player;
 using PlotFormer.Game.Core.Mechanics.Attack;
 using PlotFormer.Game.Core.Mechanics.Movement;
 
-namespace PlotFormer.Game.Core.Entities.Slimes
+namespace PlotFormer.Game.Core.Entities.Enemies
 {
     [RequireComponent(typeof(SlimeMovementController), typeof(DistantAttackController))]
-    public class SlimeBase : MonoBehaviour, IDamageable
+    public class Slime : MonoBehaviour, IDamageable
     {
-        [SerializeField] protected float detectDistance = 8.5f;
+        [SerializeField] private float detectDistance = 8.5f;
 
-        protected SlimeMovementController MovementController;
-        protected DistantAttackController AttackController;
+        private SlimeMovementController _movementController;
+        private DistantAttackController _attackController;
 
-        protected virtual void Awake()
+        private void Awake()
         {
-            MovementController = GetComponent<SlimeMovementController>();
-            AttackController = GetComponent<DistantAttackController>();
+            _movementController = GetComponent<SlimeMovementController>();
+            _attackController = GetComponent<DistantAttackController>();
         }
 
-        protected virtual void Update()
+        private void Update()
         {
             if (ServiceRegistry.Current.TryGet<PlayerController>(out var player))
             {
@@ -29,14 +29,14 @@ namespace PlotFormer.Game.Core.Entities.Slimes
 
                 if (sqrDist < detectDistance * detectDistance)
                 {
-                    MovementController.MoveTo(player.transform.position);
+                    _movementController.MoveTo(player.transform.position);
                 }
 
-                AttackController.Attack(player);
+                _attackController.Attack(player);
             }
         }
 
-        public virtual void DoDamage(float value)
+        public void DoDamage(float value)
         {
             Debug.Log($"Ouch {value}");
         }

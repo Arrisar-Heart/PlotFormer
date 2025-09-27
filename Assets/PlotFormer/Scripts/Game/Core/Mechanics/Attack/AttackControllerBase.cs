@@ -3,7 +3,7 @@ using PlotFormer.Game.Interfaces;
 
 namespace PlotFormer.Game.Core.Mechanics.Attack
 {
-    public abstract class AttackControllerBase : MonoBehaviour
+    public class AttackControllerBase : MonoBehaviour
     {
         [SerializeField] protected float damage = 1f;
         [SerializeField] protected float attackCooldown = 1f;
@@ -14,7 +14,7 @@ namespace PlotFormer.Game.Core.Mechanics.Attack
 
         public virtual void Attack() => OnAttack();
 
-        public virtual void Attack<T>(T target) where T : MonoBehaviour, IDamageable
+        public virtual void Attack<T>(T target) where T : IDamageable
         {
             target.DoDamage(damage);
 

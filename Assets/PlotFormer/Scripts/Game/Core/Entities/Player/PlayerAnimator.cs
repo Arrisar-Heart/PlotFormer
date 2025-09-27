@@ -34,7 +34,14 @@ namespace PlotFormer.Game.Core.Entities.Player
         {
             if (_isDashing || _isAttacking) return;
 
-            if (!isGrounded)
+            if (isGrounded)
+            {
+                _isJumping = false;
+                _isFalling = false;
+
+                PlayAnimation(!Mathf.Approximately(moveInput.x, 0f) ? RUN_ANIM : IDLE_ANIM);
+            }
+            else
             {
                 if (velocity.y > 0.1f && !_isFalling)
                 {
@@ -54,13 +61,6 @@ namespace PlotFormer.Game.Core.Entities.Player
                     }
                     _isFalling = true;
                 }
-            }
-            else
-            {
-                _isJumping = false;
-                _isFalling = false;
-
-                PlayAnimation(!Mathf.Approximately(moveInput.x, 0f) ? RUN_ANIM : IDLE_ANIM);
             }
         }
 

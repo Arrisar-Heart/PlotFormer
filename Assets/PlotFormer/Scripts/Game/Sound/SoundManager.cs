@@ -24,6 +24,16 @@ namespace PlotFormer.Game.Sound
         }
 
         public void PlaySFxSound(
+            SoundType type, Vector3 location, string clipName = null, float volume = 1.0f)
+        {
+            if (!soundsDataBase.TryGetSound(out var sound, type, clipName)) return;
+
+            var volumeScale = sound.volume * volume;
+
+            AudioSource.PlayClipAtPoint(sound.clip, location, volumeScale);
+        }
+
+        public void PlaySFxSound(
             SoundType type, string clipName = null, float volume = 1.0f)
         {
             PlayOneShot(_sfxSource, type, clipName, volume);

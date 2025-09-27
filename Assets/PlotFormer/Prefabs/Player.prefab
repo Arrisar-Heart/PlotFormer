@@ -201,18 +201,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   movementController:
     isFlippable: 1
-    moveSpeed: 3
+    moveSpeed: 3.5
     jumpForce: 9.5
     groundLayer:
       serializedVersion: 2
       m_Bits: 72
     groundCheckDistance: 0.1
-    dashSpeed: 8
-    dashDuration: 0.2
+    dashSpeed: 12
+    dashDuration: 0.18
     dashCooldown: 1
   attackController:
     damage: 1
-    attackCooldown: 1
+    attackCooldown: 0.5
 --- !u!114 &1296689131245078462
 MonoBehaviour:
   m_ObjectHideFlags: 0

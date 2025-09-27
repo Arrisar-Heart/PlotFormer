@@ -1,0 +1,24 @@
+using UnityEngine;
+using PlotFormer.Game.Interfaces;
+using PlotFormer.Game.ServiceLocator;
+using PlotFormer.Game.Core.Entities.Player;
+
+namespace PlotFormer.Game.Core.Managers
+{
+    public class GameManager : MonoBehaviour, IService
+    {
+        [SerializeField] private Player playerPrefab;
+        [SerializeField] private GameObject playerSpawn;
+
+        private void Start()
+        {
+            if (!ServiceRegistry.Current.TryGet<Player>(out var player))
+            {
+                var spawnTransform = playerSpawn.transform;
+                player = Instantiate(playerPrefab, spawnTransform.position, spawnTransform.rotation);
+
+                ServiceRegistry.Current.Register(player);
+            }
+        }
+    }
+}

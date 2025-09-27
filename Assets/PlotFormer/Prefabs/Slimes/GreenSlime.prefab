@@ -189,6 +189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4f212f3442f41caa2f84305a78b8590, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  detectionRadius: 8.5
 --- !u!114 &8050499083309112464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202,8 +203,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isFlippable: 1
-  moveSpeed: 2.5
-  jumpForce: 5
+  moveSpeed: 2
+  jumpForce: 5.5
   groundLayer:
     serializedVersion: 2
     m_Bits: 72

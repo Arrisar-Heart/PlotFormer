@@ -9,7 +9,7 @@ using PlotFormer.Game.Core.Mechanics.Movement;
 namespace PlotFormer.Game.Core.Entities.Player
 {
     [RequireComponent(typeof(PlayerMovementController), typeof(PlayerAttackController))]
-    public class Player : MonoBehaviour, IDamageable, IService
+    public class PlayerController : MonoBehaviour, IDamageable, IService
     {
         private MainInput _mainInput;
 

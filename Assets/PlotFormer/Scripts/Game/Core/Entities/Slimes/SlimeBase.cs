@@ -5,38 +5,38 @@ using PlotFormer.Game.Core.Entities.Player;
 using PlotFormer.Game.Core.Mechanics.Attack;
 using PlotFormer.Game.Core.Mechanics.Movement;
 
-namespace PlotFormer.Scripts.Game.Core.Entities.Slimes
+namespace PlotFormer.Game.Core.Entities.Slimes
 {
     [RequireComponent(typeof(SlimeMovementController), typeof(DistantAttackController))]
     public class SlimeBase : MonoBehaviour, IDamageable
     {
-        [SerializeField] private float detectDistance = 8.5f;
+        [SerializeField] protected float detectDistance = 8.5f;
 
-        private SlimeMovementController _movementController;
-        private DistantAttackController _attackController;
+        protected SlimeMovementController MovementController;
+        protected DistantAttackController AttackController;
 
-        private void Awake()
+        protected virtual void Awake()
         {
-            _movementController = GetComponent<SlimeMovementController>();
-            _attackController = GetComponent<DistantAttackController>();
+            MovementController = GetComponent<SlimeMovementController>();
+            AttackController = GetComponent<DistantAttackController>();
         }
 
-        private void Update()
+        protected virtual void Update()
         {
-            if (ServiceRegistry.Current.TryGet<Player>(out var player))
+            if (ServiceRegistry.Current.TryGet<PlayerController>(out var player))
             {
                 var sqrDist = Vector3.SqrMagnitude(transform.position - player.transform.position);
 
                 if (sqrDist < detectDistance * detectDistance)
                 {
-                    _movementController.JumpTo(player.transform.position);
+                    MovementController.JumpTo(player.transform.position);
                 }
 
-                _attackController.Attack(player);
+                AttackController.Attack(player);
             }
         }
 
-        public void DoDamage(float value)
+        public virtual void DoDamage(float value)
         {
             Debug.Log($"Ouch {value}");
         }

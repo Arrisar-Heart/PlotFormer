@@ -2,13 +2,13 @@ using UnityEngine;
 using PlotFormer.Game.Input;
 using UnityEngine.InputSystem;
 using PlotFormer.Game.Interfaces;
-using PlotFormer.Game.Core.Movement;
 using PlotFormer.Game.Input.Generated;
+using PlotFormer.Game.Core.Mechanics.Movement;
 
-namespace PlotFormer.Game.Core.Player
+namespace PlotFormer.Game.Core.Entities.Player
 {
     [RequireComponent(typeof(PlayerMovementController))]
-    public class PlayerController : MonoBehaviour, IService
+    public class Player : MonoBehaviour, IService
     {
         private MainInput _mainInput;
 

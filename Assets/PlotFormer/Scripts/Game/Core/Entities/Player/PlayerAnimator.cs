@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PlotFormer.Game.Core.Player
+namespace PlotFormer.Game.Core.Entities.Player
 {
     [RequireComponent(typeof(Animator))]
     public class PlayerAnimator : MonoBehaviour

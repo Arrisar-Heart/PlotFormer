@@ -1,0 +1,73 @@
+using UnityEngine;
+using Cysharp.Threading.Tasks;
+
+namespace PlotFormer.Game.Core.Mechanics.Movement
+{
+    public class SlimeMovementController : GroundMovementController
+    {
+        [Space]
+        [SerializeField] protected float jumpCooldown = 1f;
+
+        protected bool CanJump = true;
+
+        protected bool CanResetJump;
+
+        protected bool IsJumpResetting;
+
+        public virtual void JumpTo(Vector2 location)
+        {
+            if (!IsGrounded()) return;
+
+            if (!CanJump)
+            {
+                if (!IsJumpResetting) TryResetJump().Forget();
+
+                return;
+            }
+
+            var direction = location.x - transform.position.x;
+
+            TryToFlip(direction);
+
+            Rigidbody.linearVelocityX = CalculateVelocity(location.x, Mathf.Abs(direction));
+
+            Jump();
+
+            CanJump = false;
+            CanResetJump = false;
+
+            TryResetJump().Forget();
+        }
+
+        protected virtual async UniTaskVoid TryResetJump()
+        {
+            IsJumpResetting = true;
+
+            var ctx = this.GetCancellationTokenOnDestroy();
+
+            if (!CanResetJump)
+            {
+                await UniTask.WaitForSeconds(0.2f, cancellationToken: ctx);
+
+                CanResetJump = true;
+                IsJumpResetting = false;
+            }
+            else
+            {
+                await UniTask.WaitForSeconds(jumpCooldown, cancellationToken: ctx);
+
+                CanJump = true;
+                IsJumpResetting = false;
+            }
+        }
+
+        protected virtual float CalculateVelocity(float locationX, float distanceX)
+        {
+            var direction = Mathf.Sign(locationX - transform.position.x);
+
+            var speedFactor = Mathf.Clamp(distanceX / 5f, 0.3f, 1f);
+
+            return direction * (moveSpeed * speedFactor);
+        }
+    }
+}

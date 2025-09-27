@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PlotFormer.Game.Core.Movement
+namespace PlotFormer.Game.Core.Mechanics.Movement
 {
     public class GroundMovementController : MovementControllerBase
     {
@@ -18,11 +18,7 @@ namespace PlotFormer.Game.Core.Movement
         {
             Rigidbody.linearVelocityX = direction.x * moveSpeed;
 
-            if (!Mathf.Approximately(direction.x, 0) &&
-                !Mathf.Approximately(Mathf.Sign(direction.x), Mathf.Sign(XDirection)))
-            {
-                Flip();
-            }
+            TryToFlip(direction.x);
         }
 
         public virtual void Jump()

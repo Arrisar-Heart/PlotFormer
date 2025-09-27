@@ -1,4 +1,4 @@
-namespace PlotFormer.Game.Core.Attack
+namespace PlotFormer.Game.Core.Mechanics.Attack
 {
     public class AttackController
     {

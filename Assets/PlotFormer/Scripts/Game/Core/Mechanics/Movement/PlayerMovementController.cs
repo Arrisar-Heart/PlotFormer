@@ -1,8 +1,8 @@
 using UnityEngine;
 using Cysharp.Threading.Tasks;
-using PlotFormer.Game.Core.Player;
+using PlotFormer.Game.Core.Entities.Player;
 
-namespace PlotFormer.Game.Core.Movement
+namespace PlotFormer.Game.Core.Mechanics.Movement
 {
     [RequireComponent(typeof(PlayerAnimator))]
     public class PlayerMovementController : GroundMovementController
@@ -50,12 +50,12 @@ namespace PlotFormer.Game.Core.Movement
         {
             if (!CanDash) return;
 
-            DashAsync().Forget();
+            StartDash().Forget();
 
             PlayerAnimator.Dash();
         }
 
-        protected virtual async UniTaskVoid DashAsync()
+        protected virtual async UniTaskVoid StartDash()
         {
             CanDash = false;
             IsDashing = true;

@@ -21,6 +21,11 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             TryToFlip(direction.x);
         }
 
+        public override void MoveTo(Vector2 location)
+        {
+            Move((location - (Vector2)transform.position).normalized);
+        }
+
         public virtual void Jump()
         {
             if (!IsGrounded()) return;

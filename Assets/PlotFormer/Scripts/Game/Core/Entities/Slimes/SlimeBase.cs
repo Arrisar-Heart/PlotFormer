@@ -29,7 +29,7 @@ namespace PlotFormer.Game.Core.Entities.Slimes
 
                 if (sqrDist < detectDistance * detectDistance)
                 {
-                    MovementController.JumpTo(player.transform.position);
+                    MovementController.MoveTo(player.transform.position);
                 }
 
                 AttackController.Attack(player);

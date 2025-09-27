@@ -9,12 +9,10 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
         [SerializeField] protected float jumpCooldown = 1f;
 
         protected bool CanJump = true;
-
         protected bool CanResetJump;
-
         protected bool IsJumpResetting;
 
-        public virtual void JumpTo(Vector2 location)
+        public override void MoveTo(Vector2 location)
         {
             if (!IsGrounded()) return;
 

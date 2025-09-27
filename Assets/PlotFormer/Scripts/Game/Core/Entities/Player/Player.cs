@@ -8,7 +8,7 @@ using PlotFormer.Game.Core.Mechanics.Movement;
 namespace PlotFormer.Game.Core.Entities.Player
 {
     [RequireComponent(typeof(PlayerMovementController))]
-    public class Player : MonoBehaviour, IService
+    public class Player : MonoBehaviour, IDamageable, IService
     {
         private MainInput _mainInput;
 
@@ -61,6 +61,11 @@ namespace PlotFormer.Game.Core.Entities.Player
 
         private void OnAttack(InputAction.CallbackContext context)
         {
+        }
+
+        public void DoDamage(float value)
+        {
+            Debug.Log($"Ouch {value}");
         }
     }
 }

@@ -1,20 +1,24 @@
 using UnityEngine;
+using PlotFormer.Game.Interfaces;
 using PlotFormer.Game.ServiceLocator;
 using PlotFormer.Game.Core.Entities.Player;
+using PlotFormer.Game.Core.Mechanics.Attack;
 using PlotFormer.Game.Core.Mechanics.Movement;
 
 namespace PlotFormer.Scripts.Game.Core.Entities.Slimes
 {
-    [RequireComponent(typeof(SlimeMovementController))]
-    public class SlimeBase : MonoBehaviour
+    [RequireComponent(typeof(SlimeMovementController), typeof(AttackControllerBase))]
+    public class SlimeBase : MonoBehaviour, IDamageable
     {
-        [SerializeField] private float detectionRadius = 8.5f;
+        [SerializeField] private float detectDistance = 8.5f;
 
         private SlimeMovementController _movementController;
+        private AttackControllerBase _attackController;
 
         private void Awake()
         {
             _movementController = GetComponent<SlimeMovementController>();
+            _attackController = GetComponent<AttackControllerBase>();
         }
 
         private void Update()
@@ -23,11 +27,18 @@ namespace PlotFormer.Scripts.Game.Core.Entities.Slimes
             {
                 var sqrDist = Vector3.SqrMagnitude(transform.position - player.transform.position);
 
-                if (sqrDist < detectionRadius * detectionRadius)
+                if (sqrDist < detectDistance * detectDistance)
                 {
                     _movementController.JumpTo(player.transform.position);
                 }
+
+                _attackController.Attack(player);
             }
+        }
+
+        public void DoDamage(float value)
+        {
+            Debug.Log($"Ouch {value}");
         }
     }
 }

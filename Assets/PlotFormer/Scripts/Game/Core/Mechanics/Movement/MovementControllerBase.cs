@@ -5,10 +5,10 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
     public class MovementControllerBase : MonoBehaviour
     {
-        [SerializeField] protected float moveSpeed = 3.5f;
-
         [Space]
         [SerializeField] protected bool isFlippable = true;
+
+        [SerializeField] protected float moveSpeed = 3f;
 
         protected Rigidbody2D Rigidbody;
         protected Collider2D Collider;

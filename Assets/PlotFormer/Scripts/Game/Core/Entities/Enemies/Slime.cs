@@ -10,6 +10,7 @@ namespace PlotFormer.Game.Core.Entities.Enemies
     [RequireComponent(typeof(SlimeMovementController), typeof(DistantAttackController))]
     public class Slime : MonoBehaviour, IDamageable
     {
+        [Space]
         [SerializeField] private float detectDistance = 8.5f;
 
         private SlimeMovementController _movementController;

@@ -7,7 +7,6 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
         [Space]
         [SerializeField] protected float jumpForce = 9.5f;
 
-        [Space]
         [SerializeField] protected LayerMask groundLayer;
 
         [SerializeField] protected float groundCheckDistance = 0.1f;

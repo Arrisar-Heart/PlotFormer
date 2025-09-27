@@ -3,8 +3,11 @@ using UnityEngine;
 namespace PlotFormer.Game.Core.Mechanics.Movement
 {
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
-    public abstract class MovementControllerBase : MonoBehaviour
+    public class MovementControllerBase : MonoBehaviour
     {
+        [SerializeField] protected float moveSpeed = 3.5f;
+
+        [Space]
         [SerializeField] protected bool isFlippable = true;
 
         protected Rigidbody2D Rigidbody;
@@ -35,8 +38,16 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             transform.localScale = scale;
         }
 
-        public abstract void Move(Vector2 direction);
+        public virtual void Move(Vector2 direction)
+        {
+            Rigidbody.linearVelocityX = direction.x * moveSpeed;
 
-        public abstract void MoveTo(Vector2 location);
+            TryToFlip(direction.x);
+        }
+
+        public virtual void MoveTo(Vector2 location)
+        {
+            Move((location - (Vector2)transform.position).normalized);
+        }
     }
 }

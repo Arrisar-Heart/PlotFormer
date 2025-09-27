@@ -17,6 +17,7 @@ namespace PlotFormer.Game.Core.Entities.Player
 
         private bool _isJumping;
         private bool _isFalling;
+
         private bool _isDashing;
         private bool _isAttacking;
 
@@ -31,17 +32,7 @@ namespace PlotFormer.Game.Core.Entities.Player
 
         public void UpdateState(bool isGrounded, Vector2 velocity, Vector2 moveInput)
         {
-            if (_isAttacking && IsAnimationPlaying(ATTACK_ANIM)) return;
-            if (_isDashing && IsAnimationPlaying(DASH_ANIM)) return;
-
-            if (_isDashing && !IsAnimationPlaying(DASH_ANIM)) _isDashing = false;
-            if (_isAttacking && !IsAnimationPlaying(ATTACK_ANIM)) _isAttacking = false;
-
-            if (isGrounded)
-            {
-                _isJumping = false;
-                _isFalling = false;
-            }
+            if (_isDashing || _isAttacking) return;
 
             if (!isGrounded)
             {
@@ -69,26 +60,8 @@ namespace PlotFormer.Game.Core.Entities.Player
                 _isJumping = false;
                 _isFalling = false;
 
-                var tryingToMove = !Mathf.Approximately(moveInput.x, 0f);
-                PlayAnimation(tryingToMove ? RUN_ANIM : IDLE_ANIM);
+                PlayAnimation(!Mathf.Approximately(moveInput.x, 0f) ? RUN_ANIM : IDLE_ANIM);
             }
-        }
-
-        public void Dash()
-        {
-            _isDashing = true;
-            ForcePlay(DASH_ANIM);
-        }
-
-        public void Attack()
-        {
-            _isAttacking = true;
-            ForcePlay(ATTACK_ANIM);
-        }
-
-        public void ForcePlay(string animationName)
-        {
-            PlayAnimation(animationName, true);
         }
 
         public void Jump()
@@ -97,19 +70,36 @@ namespace PlotFormer.Game.Core.Entities.Player
             _isFalling = false;
         }
 
-        private void PlayAnimation(string animationName, bool force = false)
+        public void Dash()
         {
-            if (_currentAnimation == animationName && !force) return;
+            ForcePlay(DASH_ANIM);
 
-            _currentAnimation = animationName;
-
-            _animator.Play(animationName);
+            _isDashing = true;
         }
 
-        private bool IsAnimationPlaying(string animationName)
+        public void OnDashEnd() => _isDashing = false;
+
+        public void Attack()
         {
-            var stateInfo = _animator.GetCurrentAnimatorStateInfo(0);
-            return stateInfo.IsName(animationName) && stateInfo.normalizedTime < 1f;
+            ForcePlay(ATTACK_ANIM);
+
+            _isAttacking = true;
+        }
+
+        public void OnAttackEnd() => _isAttacking = false;
+
+        public void ForcePlay(string animName)
+        {
+            PlayAnimation(animName, true);
+        }
+
+        private void PlayAnimation(string animName, bool force = false)
+        {
+            if (_currentAnimation == animName && !force) return;
+
+            _currentAnimation = animName;
+
+            _animator.Play(animName);
         }
     }
 }

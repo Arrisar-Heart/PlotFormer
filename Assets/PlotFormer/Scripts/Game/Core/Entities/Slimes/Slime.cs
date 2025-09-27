@@ -7,18 +7,18 @@ using PlotFormer.Game.Core.Mechanics.Movement;
 
 namespace PlotFormer.Scripts.Game.Core.Entities.Slimes
 {
-    [RequireComponent(typeof(SlimeMovementController), typeof(RadialAttackController))]
+    [RequireComponent(typeof(SlimeMovementController), typeof(DistantAttackController))]
     public class SlimeBase : MonoBehaviour, IDamageable
     {
         [SerializeField] private float detectDistance = 8.5f;
 
         private SlimeMovementController _movementController;
-        private RadialAttackController _attackController;
+        private DistantAttackController _attackController;
 
         private void Awake()
         {
             _movementController = GetComponent<SlimeMovementController>();
-            _attackController = GetComponent<RadialAttackController>();
+            _attackController = GetComponent<DistantAttackController>();
         }
 
         private void Update()

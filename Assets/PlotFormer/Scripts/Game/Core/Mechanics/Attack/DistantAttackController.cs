@@ -2,8 +2,9 @@ using UnityEngine;
 
 namespace PlotFormer.Game.Core.Mechanics.Attack
 {
-    public class RadialAttackController : AttackControllerBase
+    public class DistantAttackController : AttackControllerBase
     {
+        [Space]
         [SerializeField] protected float attackDistance = 0.5f;
 
         public override void Attack<T>(T target)
@@ -14,7 +15,7 @@ namespace PlotFormer.Game.Core.Mechanics.Attack
 
             if (sqrDist < attackDistance * attackDistance)
             {
-                target.DoDamage(0);
+                target.DoDamage(damage);
 
                 OnAttack();
             }

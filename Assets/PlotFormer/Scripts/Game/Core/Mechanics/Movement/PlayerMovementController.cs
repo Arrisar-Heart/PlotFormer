@@ -4,7 +4,6 @@ using PlotFormer.Game.Core.Entities.Player;
 
 namespace PlotFormer.Game.Core.Mechanics.Movement
 {
-    [RequireComponent(typeof(PlayerAnimator))]
     public class PlayerMovementController : GroundMovementController
     {
         [Space]
@@ -32,7 +31,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
             base.Move(direction);
 
-            PlayerAnimator.UpdateState(IsGrounded(), Rigidbody.linearVelocity, direction);
+            PlayerAnimator?.UpdateState(IsGrounded(), Rigidbody.linearVelocity, direction);
         }
 
         public override void Jump()
@@ -43,7 +42,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
             Rigidbody.linearVelocityY = jumpForce;
 
-            PlayerAnimator.Jump();
+            PlayerAnimator?.Jump();
         }
 
         public virtual void Dash()
@@ -52,7 +51,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
             StartDash().Forget();
 
-            PlayerAnimator.Dash();
+            PlayerAnimator?.Dash();
         }
 
         protected virtual async UniTaskVoid StartDash()

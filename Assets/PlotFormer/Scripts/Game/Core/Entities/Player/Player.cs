@@ -3,22 +3,25 @@ using PlotFormer.Game.Input;
 using UnityEngine.InputSystem;
 using PlotFormer.Game.Interfaces;
 using PlotFormer.Game.Input.Generated;
+using PlotFormer.Game.Core.Mechanics.Attack;
 using PlotFormer.Game.Core.Mechanics.Movement;
 
 namespace PlotFormer.Game.Core.Entities.Player
 {
-    [RequireComponent(typeof(PlayerMovementController))]
+    [RequireComponent(typeof(PlayerMovementController), typeof(PlayerAttackController))]
     public class Player : MonoBehaviour, IDamageable, IService
     {
         private MainInput _mainInput;
 
         private PlayerMovementController _movementController;
+        private PlayerAttackController _attackController;
 
         private void Awake()
         {
             _mainInput = InputRegistry.Get<MainInput>();
 
             _movementController = GetComponent<PlayerMovementController>();
+            _attackController = GetComponent<PlayerAttackController>();
         }
 
         private void Update()
@@ -61,6 +64,7 @@ namespace PlotFormer.Game.Core.Entities.Player
 
         private void OnAttack(InputAction.CallbackContext context)
         {
+            _attackController.Attack();
         }
 
         public void DoDamage(float value)

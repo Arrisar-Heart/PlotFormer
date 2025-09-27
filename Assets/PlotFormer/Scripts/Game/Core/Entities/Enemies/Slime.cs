@@ -3,6 +3,7 @@ using PlotFormer.Game.Interfaces;
 using PlotFormer.Game.ServiceLocator;
 using PlotFormer.Game.Core.Entities.Player;
 using PlotFormer.Game.Core.Mechanics.Attack;
+using PlotFormer.Game.Core.Mechanics.Health;
 using PlotFormer.Game.Core.Mechanics.Movement;
 
 namespace PlotFormer.Game.Core.Entities.Enemies
@@ -13,6 +14,7 @@ namespace PlotFormer.Game.Core.Entities.Enemies
         [Space]
         [SerializeField] private float detectDistance = 8.5f;
 
+        [SerializeField] private HealthControllerBase healthController = new();
         [SerializeField] private SlimeMovementController movementController = new();
         [SerializeField] private DistantAttackController attackController = new();
 
@@ -24,6 +26,7 @@ namespace PlotFormer.Game.Core.Entities.Enemies
             _collider = GetComponent<Collider2D>();
             _rigidbody2D = GetComponent<Rigidbody2D>();
 
+            healthController.Init();
             movementController.Init(gameObject, _collider, _rigidbody2D);
             attackController.Init(gameObject);
         }
@@ -43,9 +46,14 @@ namespace PlotFormer.Game.Core.Entities.Enemies
             }
         }
 
-        public void DoDamage(float value)
+        public void DoDamage(int amount)
         {
-            print($"Ouch {value}");
+            healthController.RemoveHealth(amount);
+
+            if (!healthController.IsAlive())
+            {
+                print("Dead");
+            }
         }
     }
 }

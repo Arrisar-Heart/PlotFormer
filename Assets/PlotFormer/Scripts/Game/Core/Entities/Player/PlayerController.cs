@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using PlotFormer.Game.Interfaces;
 using PlotFormer.Game.Input.Generated;
 using PlotFormer.Game.Core.Mechanics.Attack;
+using PlotFormer.Game.Core.Mechanics.Health;
 using PlotFormer.Game.Core.Mechanics.Movement;
 
 namespace PlotFormer.Game.Core.Entities.Player
@@ -11,6 +12,7 @@ namespace PlotFormer.Game.Core.Entities.Player
     [RequireComponent(typeof(Collider2D), typeof(Rigidbody2D), typeof(PlayerAnimator))]
     public class PlayerController : MonoBehaviour, IDamageable, IService
     {
+        [SerializeField] private HealthControllerBase healthController = new();
         [SerializeField] private PlayerMovementController movementController = new();
         [SerializeField] private PlayerAttackController attackController = new();
 
@@ -28,6 +30,7 @@ namespace PlotFormer.Game.Core.Entities.Player
             _rigidbody2D = GetComponent<Rigidbody2D>();
             _animator = GetComponent<PlayerAnimator>();
 
+            healthController.Init();
             movementController.Init(gameObject, _collider, _rigidbody2D, _animator);
             attackController.Init(_animator);
         }
@@ -75,9 +78,14 @@ namespace PlotFormer.Game.Core.Entities.Player
             attackController.Attack();
         }
 
-        public void DoDamage(float value)
+        public void DoDamage(int amount)
         {
-            print($"Ouch {value}");
+            healthController.RemoveHealth(amount);
+
+            if (!healthController.IsAlive())
+            {
+                print("Dead");
+            }
         }
     }
 }

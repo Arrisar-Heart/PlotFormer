@@ -13,9 +13,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
         public float jumpCooldown = 1f;
 
         protected bool CanJump = true;
-
         protected bool CanResetJump;
-
         protected bool IsJumpResetting;
 
         public override void MoveTo(Vector2 location, bool flipIfPossible = true)

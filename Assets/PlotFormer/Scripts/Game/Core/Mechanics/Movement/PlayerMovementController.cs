@@ -10,7 +10,9 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
     [Serializable]
     public class PlayerMovementController : GroundMovementController
     {
+        [Space]
         public float dashSpeed = 8f;
+
         public float dashDuration = 0.2f;
         public float dashCooldown = 1f;
 

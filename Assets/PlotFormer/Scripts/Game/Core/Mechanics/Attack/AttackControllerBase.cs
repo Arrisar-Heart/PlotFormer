@@ -11,7 +11,6 @@ namespace PlotFormer.Game.Core.Mechanics.Attack
         public int damage = 1;
 
         public float attackCooldown = 1f;
-
         protected float LastAttackTime;
 
         public virtual bool CanAttack => Time.time >= LastAttackTime + attackCooldown;

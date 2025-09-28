@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 6697419600903918951}
   - component: {fileID: 2627844135913937431}
   - component: {fileID: 6493491750353130654}
-  - component: {fileID: 5765903618344389695}
   - component: {fileID: 146254584753431487}
+  - component: {fileID: 5765903618344389695}
   - component: {fileID: 8009151518543036016}
   - component: {fileID: 1296689131245078462}
   m_Layer: 7
@@ -114,33 +114,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!50 &5765903618344389695
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2792145818851997447}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0
-  m_GravityScale: 1.8
-  m_Material: {fileID: 6200000, guid: a39094936a45437ac8576f9cbd432a34, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 1
-  m_Constraints: 4
 --- !u!61 &146254584753431487
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -187,6 +160,33 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.45, y: 1.15}
   m_EdgeRadius: 0
+--- !u!50 &5765903618344389695
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2792145818851997447}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_GravityScale: 1.8
+  m_Material: {fileID: 6200000, guid: a39094936a45437ac8576f9cbd432a34, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
 --- !u!114 &8009151518543036016
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using PlotFormer.Game.Misc;
 using PlotFormer.Game.Input;
 using UnityEngine.InputSystem;
 using PlotFormer.Game.Interfaces;
@@ -10,7 +11,8 @@ using PlotFormer.Game.Core.Mechanics.Movement;
 
 namespace PlotFormer.Game.Core.Entities.Player
 {
-    [RequireComponent(typeof(Collider2D), typeof(Rigidbody2D), typeof(PlayerAnimator))]
+    [RequireComponent(typeof(Collider2D), typeof(Rigidbody2D))]
+    [RequireComponent(typeof(SpriteRenderer), typeof(PlayerAnimator))]
     public class PlayerController : MonoBehaviour, IDamageable, IService
     {
         public event Action<int, int> OnHealthChanged;
@@ -20,8 +22,11 @@ namespace PlotFormer.Game.Core.Entities.Player
         [SerializeField] private PlayerMovementController movementController = new();
         [SerializeField] private PlayerAttackController attackController = new();
 
+        private SpriteFlicker _flicker;
+
         private MainInput _mainInput;
 
+        private SpriteRenderer _renderer;
         private Collider2D _collider;
         private Rigidbody2D _rigidbody2D;
         private PlayerAnimator _animator;
@@ -30,6 +35,7 @@ namespace PlotFormer.Game.Core.Entities.Player
         {
             _mainInput = InputRegistry.Get<MainInput>();
 
+            _renderer = GetComponent<SpriteRenderer>();
             _collider = GetComponent<Collider2D>();
             _rigidbody2D = GetComponent<Rigidbody2D>();
             _animator = GetComponent<PlayerAnimator>();
@@ -37,6 +43,8 @@ namespace PlotFormer.Game.Core.Entities.Player
             healthController.Init();
             movementController.Init(gameObject, _collider, _rigidbody2D, _animator);
             attackController.Init(gameObject, movementController, _animator);
+
+            _flicker = new SpriteFlicker(_renderer);
         }
 
         private void Update()
@@ -90,6 +98,8 @@ namespace PlotFormer.Game.Core.Entities.Player
             var oldHealth = healthController.CurrentHealth;
 
             healthController.RemoveHealth(amount);
+
+            _flicker.StartFlicker(new Color(0.8f, 0.1f, 0.1f, 0.8f), 1f, 0.2f);
 
             OnHealthChanged?.Invoke(oldHealth, healthController.CurrentHealth);
 

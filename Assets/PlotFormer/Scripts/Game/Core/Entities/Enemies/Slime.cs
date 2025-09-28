@@ -9,7 +9,7 @@ using PlotFormer.Game.Core.Mechanics.Movement;
 namespace PlotFormer.Game.Core.Entities.Enemies
 {
     [RequireComponent(typeof(Collider2D), typeof(Rigidbody2D))]
-    public class Slime : Enemy, IDamageable
+    public class Slime : EnemyBase, IDamageable
     {
         [Space]
         [SerializeField] private float detectDistance = 8.5f;

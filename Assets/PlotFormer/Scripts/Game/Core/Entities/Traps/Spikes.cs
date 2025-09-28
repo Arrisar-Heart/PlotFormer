@@ -5,7 +5,7 @@ using PlotFormer.Game.Core.Mechanics.Attack;
 namespace PlotFormer.Game.Core.Entities.Traps
 {
     [RequireComponent(typeof(Collider2D))]
-    public class Spike : MonoBehaviour
+    public class Spikes : MonoBehaviour
     {
         [SerializeField] private AttackControllerBase attackController = new();
 

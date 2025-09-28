@@ -1473,11 +1473,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3103510621240052297, guid: bdafff1bb23f847ac8385c6a97e40ca9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.5
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3103510621240052297, guid: bdafff1bb23f847ac8385c6a97e40ca9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.8
+      value: -0.8
       objectReference: {fileID: 0}
     - target: {fileID: 3103510621240052297, guid: bdafff1bb23f847ac8385c6a97e40ca9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3409,6 +3409,63 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soundsDataBase: {fileID: 11400000, guid: 6bbc190f4aee097c5902480fb8fe078c, type: 2}
+--- !u!1001 &1833548243
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5538230454582299446, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_Name
+      value: OrangeSlime
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978783133541350308, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c2673b2c49952ee9f94f05d3db4d3c43, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3419,3 +3476,4 @@ SceneRoots:
   - {fileID: 783347834}
   - {fileID: 853342428}
   - {fileID: 690557566}
+  - {fileID: 1833548243}

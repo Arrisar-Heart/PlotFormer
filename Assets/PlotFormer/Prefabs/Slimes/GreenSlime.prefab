@@ -203,4 +203,4 @@ MonoBehaviour:
   attackController:
     damage: 1
     attackCooldown: 1
-    attackDistance: 0.5
+    attackDistance: 0.75

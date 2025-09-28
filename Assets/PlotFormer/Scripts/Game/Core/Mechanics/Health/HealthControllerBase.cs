@@ -8,7 +8,7 @@ namespace PlotFormer.Game.Core.Mechanics.Health
     {
         [SerializeField] protected int maxHealth = 3;
 
-        protected int CurrentHealth;
+        public int CurrentHealth { get; protected set; }
 
         public virtual void Init()
         {
@@ -17,18 +17,20 @@ namespace PlotFormer.Game.Core.Mechanics.Health
 
         public virtual int MaxHealth => maxHealth;
 
-        public virtual int GetCurrentHealth() => CurrentHealth;
-
         public virtual bool IsAlive() => CurrentHealth > 0;
 
         public virtual void AddHealth(int amount)
         {
             CurrentHealth += amount;
+            FixHealth();
         }
 
         public virtual void RemoveHealth(int amount)
         {
             CurrentHealth -= amount;
+            FixHealth();
         }
+
+        protected virtual void FixHealth() => CurrentHealth = Mathf.Max(CurrentHealth, 0);
     }
 }

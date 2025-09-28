@@ -1,6 +1,7 @@
 using UnityEngine;
 using PlotFormer.Game.Sound;
 using PlotFormer.Game.Interfaces;
+using UnityEngine.SceneManagement;
 using PlotFormer.Game.ServiceLocator;
 using PlotFormer.Game.Core.Entities.Player;
 
@@ -18,6 +19,8 @@ namespace PlotFormer.Game.Core
                 var spawnTransform = playerSpawn.transform;
                 player = Instantiate(playerPrefab, spawnTransform.position, spawnTransform.rotation);
 
+                player.OnDeath += GameLose;
+
                 ServiceRegistry.Current.Register(player);
             }
 
@@ -25,6 +28,11 @@ namespace PlotFormer.Game.Core
             {
                 soundManager.PlayMusic(SoundType.MainMusic);
             }
+        }
+
+        private void GameLose()
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 }

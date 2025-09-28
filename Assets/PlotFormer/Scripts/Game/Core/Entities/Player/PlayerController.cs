@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using PlotFormer.Game.Input;
 using UnityEngine.InputSystem;
@@ -12,6 +13,9 @@ namespace PlotFormer.Game.Core.Entities.Player
     [RequireComponent(typeof(Collider2D), typeof(Rigidbody2D), typeof(PlayerAnimator))]
     public class PlayerController : MonoBehaviour, IDamageable, IService
     {
+        public event Action<int, int> OnHealthChanged;
+        public event Action OnDeath;
+
         [SerializeField] private HealthControllerBase healthController = new();
         [SerializeField] private PlayerMovementController movementController = new();
         [SerializeField] private PlayerAttackController attackController = new();
@@ -80,11 +84,17 @@ namespace PlotFormer.Game.Core.Entities.Player
 
         public void DoDamage(int amount)
         {
+            if (!healthController.IsAlive()) return;
+
+            var oldHealth = healthController.CurrentHealth;
+
             healthController.RemoveHealth(amount);
+
+            OnHealthChanged?.Invoke(oldHealth, healthController.CurrentHealth);
 
             if (!healthController.IsAlive())
             {
-                print("Dead");
+                OnDeath?.Invoke();
             }
         }
     }

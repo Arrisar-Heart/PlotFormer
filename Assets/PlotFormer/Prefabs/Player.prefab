@@ -200,7 +200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthController:
-    maxHealth: 3
+    maxHealth: 5
   movementController:
     isFlippable: 1
     moveSpeed: 3.5

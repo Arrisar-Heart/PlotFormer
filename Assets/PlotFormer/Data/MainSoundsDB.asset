@@ -38,7 +38,7 @@ MonoBehaviour:
   - type: 2040
     clips:
     - clip: {fileID: 8300000, guid: cad3caf7933b3f2fd8847cc94b979837, type: 3}
-      volume: 0.45
+      volume: 0.55
   - type: 2050
     clips:
     - clip: {fileID: 8300000, guid: 089b5be644328771abec656b7291430e, type: 3}

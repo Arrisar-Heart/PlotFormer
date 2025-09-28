@@ -22,13 +22,20 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             OwnerRigidbody = rigidbody;
         }
 
-        public float XDirection => Mathf.Sign(Owner.transform.localScale.x);
+        public Vector2 Forward
+        {
+            get
+            {
+                var transform = Owner.transform;
+                return (Vector2)transform.right * Mathf.Sign(transform.localScale.x);
+            }
+        }
 
-        protected virtual void TryToFlip(float newXDirection)
+        protected virtual void TryToFlip(float newForwardX)
         {
             if (isFlippable &&
-                !Mathf.Approximately(newXDirection, 0) &&
-                !Mathf.Approximately(Mathf.Sign(newXDirection), Mathf.Sign(XDirection)))
+                !Mathf.Approximately(newForwardX, 0) &&
+                !Mathf.Approximately(Mathf.Sign(newForwardX), Mathf.Sign(Forward.x)))
             {
                 Flip();
             }

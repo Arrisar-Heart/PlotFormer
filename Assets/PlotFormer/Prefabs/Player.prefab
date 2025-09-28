@@ -216,6 +216,11 @@ MonoBehaviour:
   attackController:
     damage: 1
     attackCooldown: 0.5
+    attackRadius: 0.35
+    attackXOffset: 0.2
+    attackLayer:
+      serializedVersion: 2
+      m_Bits: 256
 --- !u!114 &1296689131245078462
 MonoBehaviour:
   m_ObjectHideFlags: 0

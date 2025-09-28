@@ -36,7 +36,7 @@ namespace PlotFormer.Game.Core.Entities.Player
 
             healthController.Init();
             movementController.Init(gameObject, _collider, _rigidbody2D, _animator);
-            attackController.Init(_animator);
+            attackController.Init(gameObject, movementController, _animator);
         }
 
         private void Update()

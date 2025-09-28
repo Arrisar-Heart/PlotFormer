@@ -92,7 +92,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             var gravityScale = OwnerRigidbody.gravityScale;
 
             OwnerRigidbody.gravityScale = 0;
-            OwnerRigidbody.linearVelocity = new Vector2(XDirection * dashSpeed, 0);
+            OwnerRigidbody.linearVelocity = new Vector2(Forward.x * dashSpeed, 0);
 
             var ctx = Owner.GetCancellationTokenOnDestroy();
 

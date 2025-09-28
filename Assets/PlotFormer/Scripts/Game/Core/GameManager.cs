@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Unity.Cinemachine;
 using PlotFormer.Game.Sound;
@@ -10,6 +11,8 @@ namespace PlotFormer.Game.Core
 {
     public class GameManager : MonoBehaviour, IService
     {
+        public event Action<int, int> OnPlayerHealthChanged;
+
         [SerializeField] private GameObject playerSpawn;
         [SerializeField] private PlayerController playerPrefab;
         [SerializeField] private CinemachineCamera followCamera;
@@ -24,6 +27,7 @@ namespace PlotFormer.Game.Core
                 var spawnTransform = playerSpawn.transform;
                 player = Instantiate(playerPrefab, spawnTransform.position, spawnTransform.rotation);
 
+                player.OnHealthChanged += OnPlayerHealthChanged;
                 player.OnDeath += RestartGame;
 
                 if (followCamera) followCamera.Target.TrackingTarget = player.transform;

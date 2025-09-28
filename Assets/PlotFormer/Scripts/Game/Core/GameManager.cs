@@ -12,7 +12,7 @@ namespace PlotFormer.Game.Core
 {
     public class GameManager : MonoBehaviour, IService
     {
-        public event Action<int, int> OnPlayerHealthChanged;
+        public event Action OnPlayerRegistered;
 
         [SerializeField] private GameObject playerSpawn;
         [SerializeField] private PlayerController playerPrefab;
@@ -28,12 +28,13 @@ namespace PlotFormer.Game.Core
                 var spawnTransform = playerSpawn.transform;
                 player = Instantiate(playerPrefab, spawnTransform.position, spawnTransform.rotation);
 
-                player.OnHealthChanged += OnPlayerHealthChanged;
                 player.OnDeath += OnPlayerDeath;
 
                 if (followCamera) followCamera.Target.TrackingTarget = player.transform;
 
                 ServiceRegistry.Current.Register(player);
+
+                OnPlayerRegistered?.Invoke();
             }
 
             if (ServiceRegistry.Current.TryGet<SoundManager>(out var soundManager))

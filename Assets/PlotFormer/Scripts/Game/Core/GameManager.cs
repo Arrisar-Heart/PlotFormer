@@ -65,7 +65,7 @@ namespace PlotFormer.Game.Core
         {
             if (ServiceRegistry.Current.TryGet<SoundManager>(out var soundManager))
             {
-                soundManager.PlayMusic(isWin ? SoundType.GameWin : SoundType.GameLose);
+                soundManager.PlaySFxSound(isWin ? SoundType.GameWin : SoundType.GameLose);
             }
 
             if (ServiceRegistry.Current.TryGet<UIManager>(out var uiManager))

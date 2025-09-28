@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Cinemachine;
 using PlotFormer.Game.Sound;
 using PlotFormer.Game.Interfaces;
 using UnityEngine.SceneManagement;
@@ -9,8 +10,9 @@ namespace PlotFormer.Game.Core
 {
     public class GameManager : MonoBehaviour, IService
     {
-        [SerializeField] private PlayerController playerPrefab;
         [SerializeField] private GameObject playerSpawn;
+        [SerializeField] private PlayerController playerPrefab;
+        [SerializeField] private CinemachineCamera followCamera;
 
         [SerializeField] private int enemiesToWin = 1;
         public int CurrentEnemies { get; private set; }
@@ -23,6 +25,8 @@ namespace PlotFormer.Game.Core
                 player = Instantiate(playerPrefab, spawnTransform.position, spawnTransform.rotation);
 
                 player.OnDeath += RestartGame;
+
+                if (followCamera) followCamera.Target.TrackingTarget = player.transform;
 
                 ServiceRegistry.Current.Register(player);
             }

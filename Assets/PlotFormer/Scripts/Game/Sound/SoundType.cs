@@ -15,11 +15,12 @@ namespace PlotFormer.Game.Sound
         PlayerJump   = 2010,
         PlayerDash   = 2020,
         PlayerAttack = 2030,
-        SlimeJump    = 2040,
+        PlayerDamage = 2040,
+        SlimeJump    = 2050,
 
         /* UI */
 
-        Respawn      = 3000,
+        GameOver      = 3000,
     }
     // @formatter:on
 }

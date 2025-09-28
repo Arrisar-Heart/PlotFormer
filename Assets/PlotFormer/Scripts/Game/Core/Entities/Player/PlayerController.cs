@@ -2,8 +2,10 @@ using System;
 using UnityEngine;
 using PlotFormer.Game.Misc;
 using PlotFormer.Game.Input;
+using PlotFormer.Game.Sound;
 using UnityEngine.InputSystem;
 using PlotFormer.Game.Interfaces;
+using PlotFormer.Game.ServiceLocator;
 using PlotFormer.Game.Input.Generated;
 using PlotFormer.Game.Core.Mechanics.Attack;
 using PlotFormer.Game.Core.Mechanics.Health;
@@ -98,6 +100,11 @@ namespace PlotFormer.Game.Core.Entities.Player
             var oldHealth = healthController.CurrentHealth;
 
             healthController.RemoveHealth(amount);
+
+            if (ServiceRegistry.Current.TryGet<SoundManager>(out var soundManager))
+            {
+                soundManager.PlaySFxSound(SoundType.PlayerDamage);
+            }
 
             _flicker.StartFlicker(new Color(0.8f, 0.1f, 0.1f, 0.8f), 1f, 0.2f);
 

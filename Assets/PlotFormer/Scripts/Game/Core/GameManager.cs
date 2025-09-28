@@ -12,6 +12,9 @@ namespace PlotFormer.Game.Core
         [SerializeField] private PlayerController playerPrefab;
         [SerializeField] private GameObject playerSpawn;
 
+        [SerializeField] private int enemiesToWin = 1;
+        public int CurrentEnemies { get; private set; }
+
         private void Start()
         {
             if (!ServiceRegistry.Current.TryGet<PlayerController>(out var player))
@@ -19,7 +22,7 @@ namespace PlotFormer.Game.Core
                 var spawnTransform = playerSpawn.transform;
                 player = Instantiate(playerPrefab, spawnTransform.position, spawnTransform.rotation);
 
-                player.OnDeath += GameLose;
+                player.OnDeath += RestartGame;
 
                 ServiceRegistry.Current.Register(player);
             }
@@ -30,7 +33,14 @@ namespace PlotFormer.Game.Core
             }
         }
 
-        private void GameLose()
+        public void OnEnemyDeath()
+        {
+            CurrentEnemies++;
+
+            if (CurrentEnemies >= enemiesToWin) RestartGame();
+        }
+
+        private void RestartGame()
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }

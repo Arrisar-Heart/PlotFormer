@@ -3185,6 +3185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerPrefab: {fileID: 8009151518543036016, guid: 586bce747a682ba4a9d91a202d24793d, type: 3}
   playerSpawn: {fileID: 783347833}
+  enemiesToWin: 3
 --- !u!114 &1117785301
 MonoBehaviour:
   m_ObjectHideFlags: 0

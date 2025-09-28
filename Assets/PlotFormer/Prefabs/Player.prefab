@@ -211,12 +211,12 @@ MonoBehaviour:
     groundCheckDistance: 0.1
     dashSpeed: 12
     dashDuration: 0.18
-    dashCooldown: 1
+    dashCooldown: 0.8
     stepCooldown: 0.5
   attackController:
     damage: 1
     attackCooldown: 0.5
-    attackRadius: 1
+    attackRadius: 0.9
     attackOffset: {x: 0.35, y: 0}
     attackLayer:
       serializedVersion: 2

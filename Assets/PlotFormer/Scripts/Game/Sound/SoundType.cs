@@ -20,7 +20,8 @@ namespace PlotFormer.Game.Sound
 
         /* UI */
 
-        GameOver      = 3000,
+        GameWin      = 3000,
+        GameLose     = 3010,
     }
     // @formatter:on
 }

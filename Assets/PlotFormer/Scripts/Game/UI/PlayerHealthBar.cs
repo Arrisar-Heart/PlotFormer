@@ -6,9 +6,9 @@ namespace PlotFormer.Game.UI
 {
     public class PlayerHealthBar : MonoBehaviour
     {
-        [SerializeField] protected GameObject[] hearts;
+        [SerializeField] private GameObject[] hearts;
 
-        protected virtual void Start()
+        private void Start()
         {
             if (ServiceRegistry.Current.TryGet<GameManager>(out var gameManager))
             {
@@ -16,7 +16,7 @@ namespace PlotFormer.Game.UI
             }
         }
 
-        protected virtual void OnPlayerHealthChanged(int before, int after)
+        private void OnPlayerHealthChanged(int before, int after)
         {
             for (var I = 0; I < hearts.Length; I++)
             {

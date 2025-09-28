@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using Unity.Cinemachine;
+using PlotFormer.Game.UI;
 using PlotFormer.Game.Sound;
 using PlotFormer.Game.Interfaces;
 using UnityEngine.SceneManagement;
@@ -28,7 +29,7 @@ namespace PlotFormer.Game.Core
                 player = Instantiate(playerPrefab, spawnTransform.position, spawnTransform.rotation);
 
                 player.OnHealthChanged += OnPlayerHealthChanged;
-                player.OnDeath += RestartGame;
+                player.OnDeath += OnPlayerDeath;
 
                 if (followCamera) followCamera.Target.TrackingTarget = player.transform;
 
@@ -45,12 +46,42 @@ namespace PlotFormer.Game.Core
         {
             CurrentEnemies++;
 
-            if (CurrentEnemies >= enemiesToWin) RestartGame();
+            if (CurrentEnemies >= enemiesToWin) GameOver(true);
         }
 
-        private void RestartGame()
+        private void OnPlayerDeath()
+        {
+            GameOver();
+
+            if (ServiceRegistry.Current.TryGet<PlayerController>(out var player))
+            {
+                Destroy(player.gameObject);
+
+                ServiceRegistry.Current.TryUnregister<PlayerController>();
+            }
+        }
+
+        private void GameOver(bool isWin = false)
+        {
+            if (ServiceRegistry.Current.TryGet<SoundManager>(out var soundManager))
+            {
+                soundManager.PlayMusic(isWin ? SoundType.GameWin : SoundType.GameLose);
+            }
+
+            if (ServiceRegistry.Current.TryGet<UIManager>(out var uiManager))
+            {
+                uiManager.ToggleMainMenu(true);
+            }
+        }
+
+        public void RestartGame()
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        public void ExitGame()
+        {
+            Application.Quit();
         }
     }
 }

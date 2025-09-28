@@ -7,9 +7,9 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
     public class MovementControllerBase
     {
         [Space]
-        [SerializeField] protected bool isFlippable = true;
+        public bool isFlippable = true;
 
-        [SerializeField] protected float moveSpeed = 3f;
+        public float moveSpeed = 3f;
 
         protected GameObject Owner;
         protected Collider2D OwnerCollider;
@@ -41,16 +41,16 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             Owner.transform.localScale = scale;
         }
 
-        public virtual void Move(Vector2 direction)
+        public virtual void Move(Vector2 direction, bool flipIfPossible = true)
         {
             OwnerRigidbody.linearVelocityX = direction.x * moveSpeed;
 
-            TryToFlip(direction.x);
+            if (flipIfPossible) TryToFlip(direction.x);
         }
 
-        public virtual void MoveTo(Vector2 location)
+        public virtual void MoveTo(Vector2 location, bool flipIfPossible = true)
         {
-            Move((location - (Vector2)Owner.transform.position).normalized);
+            Move((location - (Vector2)Owner.transform.position).normalized, flipIfPossible);
         }
     }
 }

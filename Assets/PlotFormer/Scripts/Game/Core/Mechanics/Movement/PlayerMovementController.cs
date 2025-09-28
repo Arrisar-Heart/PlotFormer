@@ -11,16 +11,17 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
     public class PlayerMovementController : GroundMovementController
     {
         [Space]
-        [SerializeField] protected float dashSpeed = 8f;
+        public float dashSpeed = 8f;
 
-        [SerializeField] protected float dashDuration = 0.2f;
+        public float dashDuration = 0.2f;
 
-        [SerializeField] protected float dashCooldown = 1f;
+        public float dashCooldown = 1f;
 
-        [SerializeField] protected float stepCooldown = 0.5f;
+        public float stepCooldown = 0.5f;
+
+        protected bool CanDash = true;
 
         protected bool IsDashing;
-        protected bool CanDash = true;
 
         protected float LastStepTime;
 
@@ -35,11 +36,11 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
             LastStepTime = Time.time;
         }
 
-        public override void Move(Vector2 direction)
+        public override void Move(Vector2 direction, bool flipIfPossible = true)
         {
             if (IsDashing) return;
 
-            base.Move(direction);
+            base.Move(direction, flipIfPossible);
 
             OwnerAnimator?.UpdateState(IsGrounded(), OwnerRigidbody.linearVelocity, direction);
 

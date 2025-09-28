@@ -7,7 +7,7 @@ namespace PlotFormer.Game.Core.Mechanics.Attack
     public class DistantAttackController : AttackControllerBase
     {
         [Space]
-        [SerializeField] protected float attackDistance = 0.5f;
+        public float attackDistance = 0.5f;
 
         protected GameObject Owner;
 

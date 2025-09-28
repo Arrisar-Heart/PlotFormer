@@ -10,13 +10,15 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
     public class SlimeMovementController : GroundMovementController
     {
         [Space]
-        [SerializeField] protected float jumpCooldown = 1f;
+        public float jumpCooldown = 1f;
 
         protected bool CanJump = true;
+
         protected bool CanResetJump;
+
         protected bool IsJumpResetting;
 
-        public override void MoveTo(Vector2 location)
+        public override void MoveTo(Vector2 location, bool flipIfPossible = true)
         {
             if (!IsGrounded()) return;
 
@@ -29,7 +31,7 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
 
             var direction = location.x - Owner.transform.position.x;
 
-            TryToFlip(direction);
+            if (flipIfPossible) TryToFlip(direction);
 
             OwnerRigidbody.linearVelocityX = CalculateVelocity(location.x, Mathf.Abs(direction));
 

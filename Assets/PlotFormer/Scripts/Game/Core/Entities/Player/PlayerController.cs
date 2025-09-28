@@ -41,7 +41,8 @@ namespace PlotFormer.Game.Core.Entities.Player
 
         private void Update()
         {
-            movementController.Move(_mainInput.Player.Move.ReadValue<Vector2>());
+            var moveInput = _mainInput.Player.Move.ReadValue<Vector2>();
+            movementController.Move(moveInput, !_animator.IsAttacking);
         }
 
         private void OnEnable()

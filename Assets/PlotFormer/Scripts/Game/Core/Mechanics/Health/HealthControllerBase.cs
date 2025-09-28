@@ -6,7 +6,7 @@ namespace PlotFormer.Game.Core.Mechanics.Health
     [Serializable]
     public class HealthControllerBase
     {
-        [SerializeField] protected int maxHealth = 3;
+        public int maxHealth = 3;
 
         public int CurrentHealth { get; protected set; }
 

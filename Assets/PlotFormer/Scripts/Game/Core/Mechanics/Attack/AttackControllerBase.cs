@@ -8,9 +8,9 @@ namespace PlotFormer.Game.Core.Mechanics.Attack
     public class AttackControllerBase
     {
         [Space]
-        [SerializeField] protected int damage = 1;
+        public int damage = 1;
 
-        [SerializeField] protected float attackCooldown = 1f;
+        public float attackCooldown = 1f;
 
         protected float LastAttackTime;
 

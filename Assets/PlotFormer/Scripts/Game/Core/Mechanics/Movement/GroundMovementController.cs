@@ -7,11 +7,11 @@ namespace PlotFormer.Game.Core.Mechanics.Movement
     public class GroundMovementController : MovementControllerBase
     {
         [Space]
-        [SerializeField] protected float jumpForce = 9.5f;
+        public float jumpForce = 9.5f;
 
-        [SerializeField] protected LayerMask groundLayer;
+        public LayerMask groundLayer;
 
-        [SerializeField] protected float groundCheckDistance = 0.1f;
+        public float groundCheckDistance = 0.1f;
 
         public virtual void Jump()
         {

@@ -13,13 +13,13 @@ namespace PlotFormer.Game.Core.Entities.Player
         public const string DASH_ANIM = "Dash";
         public const string ATTACK_ANIM = "Attack";
 
-        private bool _isJumping;
-        private bool _isFalling;
+        public bool IsJumping { get; private set; }
+        public bool IsFalling { get; private set; }
 
-        private bool _isDashing;
-        private bool _isAttacking;
+        public bool IsDashing { get; private set; }
+        public bool IsAttacking { get; private set; }
 
-        private string _currentAnimation;
+        public string CurrentAnimation { get; private set; }
 
         private Animator _animator;
 
@@ -27,66 +27,66 @@ namespace PlotFormer.Game.Core.Entities.Player
         {
             _animator = GetComponent<Animator>();
 
-            _currentAnimation = IDLE_ANIM;
+            CurrentAnimation = IDLE_ANIM;
         }
 
         public void UpdateState(bool isGrounded, Vector2 velocity, Vector2 moveInput)
         {
-            if (_isDashing || _isAttacking) return;
+            if (IsDashing || IsAttacking) return;
 
             if (isGrounded)
             {
-                _isJumping = false;
-                _isFalling = false;
+                IsJumping = false;
+                IsFalling = false;
 
                 PlayAnimation(!Mathf.Approximately(moveInput.x, 0f) ? RUN_ANIM : IDLE_ANIM);
             }
             else
             {
-                if (velocity.y > 0.1f && !_isFalling)
+                if (velocity.y > 0.1f && !IsFalling)
                 {
                     PlayAnimation(JUMP_ANIM);
-                    _isJumping = true;
+                    IsJumping = true;
                 }
                 else if (velocity.y < -0.1f)
                 {
-                    if (_isJumping)
+                    if (IsJumping)
                     {
                         PlayAnimation(TO_FALL_ANIM);
-                        _isJumping = false;
+                        IsJumping = false;
                     }
                     else
                     {
                         PlayAnimation(FALL_ANIM);
                     }
-                    _isFalling = true;
+                    IsFalling = true;
                 }
             }
         }
 
         public void Jump()
         {
-            _isJumping = true;
-            _isFalling = false;
+            IsJumping = true;
+            IsFalling = false;
         }
 
         public void Dash()
         {
             ForcePlay(DASH_ANIM);
 
-            _isDashing = true;
+            IsDashing = true;
         }
 
-        public void OnDashEnd() => _isDashing = false;
+        public void OnDashEnd() => IsDashing = false;
 
         public void Attack()
         {
             ForcePlay(ATTACK_ANIM);
 
-            _isAttacking = true;
+            IsAttacking = true;
         }
 
-        public void OnAttackEnd() => _isAttacking = false;
+        public void OnAttackEnd() => IsAttacking = false;
 
         public void ForcePlay(string animName)
         {
@@ -95,9 +95,9 @@ namespace PlotFormer.Game.Core.Entities.Player
 
         private void PlayAnimation(string animName, bool force = false)
         {
-            if (_currentAnimation == animName && !force) return;
+            if (CurrentAnimation == animName && !force) return;
 
-            _currentAnimation = animName;
+            CurrentAnimation = animName;
 
             _animator.Play(animName);
         }

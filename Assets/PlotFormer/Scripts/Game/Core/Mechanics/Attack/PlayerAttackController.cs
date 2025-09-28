@@ -15,7 +15,7 @@ namespace PlotFormer.Game.Core.Mechanics.Attack
         [Space]
         public float attackRadius = 0.35f;
 
-        public float attackXOffset = 0.2f;
+        public Vector2 attackOffset = new(0.2f, 0);
 
         public LayerMask attackLayer;
 
@@ -38,7 +38,7 @@ namespace PlotFormer.Game.Core.Mechanics.Attack
 
             var hitResults = new List<Collider2D>();
             Physics2D.OverlapCircle(
-                (Vector2)Owner.transform.position + OwnerMovement.Forward * attackXOffset, attackRadius,
+                (Vector2)Owner.transform.position + OwnerMovement.Forward * attackOffset, attackRadius,
                 new ContactFilter2D { layerMask = attackLayer, useLayerMask = true }, hitResults
             );
 

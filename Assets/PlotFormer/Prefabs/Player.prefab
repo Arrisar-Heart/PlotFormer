@@ -216,8 +216,8 @@ MonoBehaviour:
   attackController:
     damage: 1
     attackCooldown: 0.5
-    attackRadius: 0.35
-    attackXOffset: 0.2
+    attackRadius: 0.8
+    attackOffset: {x: 0.35, y: 0}
     attackLayer:
       serializedVersion: 2
       m_Bits: 256

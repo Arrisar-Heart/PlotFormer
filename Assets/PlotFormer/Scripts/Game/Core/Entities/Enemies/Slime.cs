@@ -52,7 +52,7 @@ namespace PlotFormer.Game.Core.Entities.Enemies
 
             if (!healthController.IsAlive())
             {
-                print("Dead");
+                Destroy(gameObject);
             }
         }
     }
